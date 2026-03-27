@@ -30,9 +30,28 @@
             {
                 Console.WriteLine(d);
             }
+
             Console.WriteLine("-----------------------------------");
+            var abcsorrend = dinos.OrderBy(d => d.name);
+            foreach (Dino d in abcsorrend)
+                Console.WriteLine(d);
             Console.WriteLine("-----------------------------------");
+            Dino legnahazebb = dinos.First();
+            foreach (Dino d in dinos)
+            {
+                if (d.weight > legnahazebb.weight)
+                {
+                    legnahazebb = d;
+                }
+            }
+            Console.WriteLine(legnahazebb);
             Console.WriteLine("-----------------------------------");
+            var dinoTipusT = dinos.Select(d => d.type).Distinct().ToList();
+            foreach (var item in dinoTipusT)
+            {
+                if(item.StartsWith("T"))
+                    Console.WriteLine(item);
+            }
             Console.WriteLine("-----------------------------------");
             Console.WriteLine("-----------------------------------");
         }
